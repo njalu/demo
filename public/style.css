@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  --canvas: #f9f6f0;
+  --paper: #fffcf6;
+  --ink: #29231d;
+  --muted: #68594e;
+  --accent: #894a31;
+  --line: #dfd4c6;
+  --display: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+img { display: block; width: 100%; }
+a { color: inherit; text-underline-offset: .27em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+p { margin: 0 0 1rem; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.04; margin: 0; }
+h1 { font-size: clamp(2.8rem, 7vw, 6rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.04em; }
+h3 { font-size: 1.7rem; }
+.wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+.skip { position: absolute; transform: translateY(-160%); background: var(--paper); padding: .5rem 1rem; z-index: 1; }
+.skip:focus { transform: translateY(0); }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.brand { font: 400 2.85rem/.85 var(--display); letter-spacing: -.09em; text-decoration: none; }
+.brand span { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: clamp(.85rem, 2.9vw, 2.5rem); }
+nav a { font-size: .9rem; text-decoration: none; }
+nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+.hero { display: grid; grid-template-columns: .88fr 1.12fr; background: #ede3d5; margin-top: 1.8rem; }
+.hero-copy { padding: clamp(1.6rem, 4.25vw, 4.5rem); align-self: center; }
+.hero-copy > p:not(.eyebrow) { max-width: 35ch; margin-top: 1.15rem; color: var(--muted); }
+.hero-photo { min-height: 430px; position: relative; }
+.hero-photo img { position: absolute; height: 100%; object-fit: cover; }
+.eyebrow { font-size: .74rem; font-weight: 650; color: var(--accent); letter-spacing: .11em; text-transform: uppercase; margin-bottom: .85rem; }
+.button { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: .7rem 1.15rem; font-size: .88rem; font-weight: 600; }
+.button:hover { background: var(--accent); color: var(--paper); }
+.notice { padding: .65rem 1rem; margin: 1rem 0 0; border-left: 3px solid var(--accent); background: var(--paper); }
+.section { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: 1.15rem; }
+.section-head a { font-size: .9rem; color: var(--accent); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(.85rem, 2.2vw, 1.65rem); }
+.card { min-width: 0; background: var(--paper); border: 1px solid var(--line); }
+.card-text { padding: 1.2rem 1.3rem; overflow-wrap: anywhere; }
+.card-text h3 a { text-decoration-thickness: 1px; }
+.card-text p:last-child { margin: .8rem 0 0; color: var(--muted); }
+.card-photo { aspect-ratio: 4 / 3; overflow: hidden; background: #ede3d5; }
+.card-photo img { height: 100%; object-fit: cover; object-position: center 42%; }
+.page-intro { padding-block: 4rem 2rem; }
+.page-intro h1 { margin-bottom: 1rem; }
+.detail { max-width: 42rem; margin: 3rem auto 0; }
+.detail header { margin: 1.25rem 0 1.75rem; }
+.detail h1 { overflow-wrap: anywhere; }
+.detail-photo { margin: 0 0 2rem; }
+.detail-photo img { max-height: 38rem; object-fit: contain; background: #ede3d5; }
+.prose { font-size: 1.05rem; overflow-wrap: anywhere; }
+.prose h2, .prose h3 { margin: 1.5rem 0 .75rem; }
+.prose pre { white-space: pre-wrap; }
+.back, .empty { color: var(--muted); }
+.site-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding-block: 1.6rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-footer .brand { font-size: 2.1rem; }
+.site-footer p { margin: 0; color: var(--muted); font-size: .85rem; }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .brand { font-size: 2.2rem; }
+  nav a { font-size: .83rem; }
+}

@@ -1,0 +1,64 @@
+media:
+  input: public/media
+  output: /media
+  rename: safe
+  extensions: [jpg, jpeg, png, webp, avif]
+content:
+  - name: prodotti
+    label: Prodotti
+    type: collection
+    path: content/prodotti
+    filename: "{primary}.json"
+    subfolders: false
+    operations: {rename: false, delete: false}
+    view:
+      primary: title
+    fields:
+      - {name: title, label: Nome del prodotto, type: string, required: true}
+      - name: category
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values: [Capispalla, Maglieria, Pantaloni, Accessori]
+      - {name: date, label: Data di inserimento, type: date, required: true, options: {format: yyyy-MM-dd}}
+      - {name: image, label: Foto, type: image, required: true}
+      - {name: alt, label: Descrizione della foto, type: string, required: true}
+      - name: body
+        label: Descrizione
+        type: rich-text
+        required: true
+        options: {format: html, switcher: false, media: false}
+      - {name: featured, label: In evidenza in home, type: boolean, default: false}
+      - {name: visible, label: Visibile sul sito, type: boolean, default: false}
+  - name: news
+    label: News
+    type: collection
+    path: content/news
+    filename: "{primary}.json"
+    subfolders: false
+    operations: {rename: false, delete: false}
+    view:
+      primary: title
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: date, label: Data della notizia, type: date, required: true, options: {format: yyyy-MM-dd}}
+      - {name: summary, label: Testo breve per le liste, type: text, required: true}
+      - {name: image, label: Foto, type: image}
+      - {name: alt, label: Descrizione della foto, type: string}
+      - name: body
+        label: Corpo della notizia
+        type: rich-text
+        required: true
+        options: {format: html, switcher: false, media: false}
+      - {name: visible, label: Visibile sul sito, type: boolean, default: false}
+  - name: home
+    label: Home
+    type: file
+    path: content/home.json
+    fields:
+      - {name: title, label: Titolo del banner, type: string, required: true}
+      - {name: intro, label: Testo del banner, type: text, required: true}
+      - {name: image, label: Foto del banner, type: image, required: true}
+      - {name: alt, label: Descrizione della foto, type: string, required: true}
+      - {name: notice, label: Avviso facoltativo, type: string}
